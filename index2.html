@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>🏠 МОЯ HOME-СТРАНИЦА</title>
+
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="icon@2x.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f2f4f7;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #222;
+      letter-spacing: 0.5px;
+    }
+
+    .toolbar {
+      margin-bottom: 20px;
+    }
+
+    .toolbar button {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+    }
+
+    .toolbar button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(0,0,0,0.2);
+      background: #1d4ed8;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .link-card {
+      display: block;
+      padding: 20px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #222;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+
+    .link-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .icon-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .icon-card span {
+      line-height: 1;
+      display: inline-block;
+    }
+
+    .icon {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .card-1 { background: #ffe3e3; }
+    .card-2 { background: #e0ecff; }
+    .card-3 { background: #e2ffe8; }
+    .card-4 { background: #fff3d6; }
+    .card-5 { background: #f3e6ff; }
+    .card-6 { background: #e2fff7; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Моя домашняя страница</h1>
+
+    <div class="toolbar">
+      <button id="openAllBtn">Открыть все</button>
+    </div>
+
+    <div class="grid">
+      <!-- 1. ChatGPT → tab1-gpt.html → вкладка "tab1" -->
+      <a class="link-card card-1 icon-card"
+         data-tab="tab1"
+         data-local="tab1-gpt.html"
+         href="#">
+        <img src="icons8-chatgpt-48.png" class="icon" alt="ChatGPT">
+        <span>ChatGPT</span>
+      </a>
+
+      <!-- 2. DeepSeek → tab2-deepseek.html → вкладка "tab2" -->
+      <a class="link-card card-2 icon-card"
+         data-tab="tab2"
+         data-local="tab2-deepseek.html"
+         href="#">
+        <img src="deepseek32.png" class="icon" alt="DeepSeek">
+        <span>DeepSeek</span>
+      </a>
+
+      <!-- 3. Claude → tab3-claude.html → вкладка "tab3" -->
+      <a class="link-card card-3 icon-card"
+         data-tab="tab3"
+         data-local="tab3-claude.html"
+         href="#">
+        <img src="claude32.png" class="icon" alt="Claude">
+        <span>Claude</span>
+      </a>
+
+      <!-- 4. Copilot → tab4-copilot.html → вкладка "tab4" -->
+      <a class="link-card card-4 icon-card"
+         data-tab="tab4"
+         data-local="tab4-copilot.html"
+         href="#">
+        <img src="copilot32.png" class="icon" alt="Copilot">
+        <span>Copilot</span>
+      </a>
+
+      <!-- 5. Gemini → tab5-gemini.html → вкладка "tab5" -->
+      <a class="link-card card-5 icon-card"
+         data-tab="tab5"
+         data-local="tab5-gemini.html"
+         href="#">
+        <img src="gemini32.png" class="icon" alt="Gemini">
+        <span>Gemini</span>
+      </a>
+
+      <!-- 6. Perplexity → tab6-perplexity.html → вкладка "tab6" -->
+      <a class="link-card card-6 icon-card"
+         data-tab="tab6"
+         data-local="tab6-perplexity.html"
+         href="#">
+        <img src="perplexity32.png" class="icon" alt="Perplexity">
+        <span>Perplexity</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Определяем основные браузеры
+    const ua       = navigator.userAgent;
+    const uaLower  = ua.toLowerCase();
+    const isFirefox = uaLower.includes('firefox');
+    const isEdge    = ua.includes('Edg/');
+    const isChrome  = ua.includes('Chrome') && !isEdge && !isFirefox;
+    const isMainBrowser = isChrome || isEdge || isFirefox;
+
+    const openAllBtn = document.getElementById('openAllBtn');
+    const toolbar    = document.querySelector('.toolbar');
+
+    let openedAllOnce = false; // нажимали ли уже "Открыть все" хотя бы один раз
+
+    // Полный умный режим — только для этих вкладок (DeepSeek, Perplexity)
+    const FULL_SMART_TABS = new Set(['tab2', 'tab6']);
+
+    // Для остальных — «открыть только один раз», без дубликатов
+    const openedOnceTabs = new Set();
+    const warnedTabs     = new Set();
+    const tabWindows     = {}; // tabName -> window
+
+    function fullSmartOpen(tabName, localUrl) {
+      // Полный умный режим: доверяем браузеру и имени вкладки
+      window.open(localUrl, tabName);
+    }
+
+    function limitedOpenOrFocus(tabName, localUrl) {
+      let win = tabWindows[tabName];
+
+      if (!openedOnceTabs.has(tabName)) {
+        // Первый запуск — открываем и запоминаем окно
+        win = window.open(localUrl, tabName);
+        if (!win) {
+          console.warn('Браузер блокирует открытие вкладки: ' + tabName);
+          return;
+        }
+        tabWindows[tabName] = win;
+        openedOnceTabs.add(tabName);
+        return;
+      }
+
+      // Уже открывали — не хотим плодить дубликаты
+      if (win && !win.closed) {
+        try {
+          win.focus();
+        } catch (e) {
+          console.warn('Не удалось сфокусировать вкладку: ' + tabName, e);
+        }
+      } else {
+        // С точки зрения нашей логики вкладка "существует",
+        // но окно недоступно (браузер/сайт порвали связь или вкладку закрыли).
+        // Новую вкладку не открываем, чтобы не устраивать хаос.
+        if (!warnedTabs.has(tabName)) {
+          alert(
+            'Эта ссылка уже была открыта ранее.\n' +
+            'Новая вкладка не создаётся, чтобы избежать дубликатов.\n' +
+            'Найдите уже открытую вкладку по её названию наверху браузера.'
+          );
+          warnedTabs.add(tabName);
+        }
+      }
+    }
+
+    // Одиночные клики по карточкам
+    document.querySelectorAll('.link-card').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const tabName = link.getAttribute('data-tab');
+        const localUrl = link.getAttribute('data-local');
+
+        if (FULL_SMART_TABS.has(tabName)) {
+          fullSmartOpen(tabName, localUrl);
+        } else {
+          limitedOpenOrFocus(tabName, localUrl);
+        }
+      });
+    });
+
+    if (isMainBrowser) {
+      openAllBtn.addEventListener('click', () => {
+        if (openedAllOnce) {
+          // Не делаем ничего, чтобы не плодить вкладки и не трогать уже открытые
+          return;
+        }
+
+        let links = Array.from(document.querySelectorAll('.link-card'));
+
+        // В Firefox — как вам нравилось — можем открыть в обратном порядке
+        if (isFirefox) {
+          links = links.reverse();
+        }
+
+        links.forEach(link => {
+          const tabName = link.getAttribute('data-tab');
+          const localUrl = link.getAttribute('data-local');
+
+          if (FULL_SMART_TABS.has(tabName)) {
+            fullSmartOpen(tabName, localUrl);
+          } else {
+            // Для ограниченных вкладок открытие через limitedOpenOrFocus
+            limitedOpenOrFocus(tabName, localUrl);
+          }
+        });
+
+        openedAllOnce = true;
+        openAllBtn.textContent = 'Все уже открыты';
+      });
+    } else {
+      if (toolbar) toolbar.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
